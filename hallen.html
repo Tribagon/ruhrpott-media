@@ -642,7 +642,7 @@ var UHR = zweistellig(jetzt.getHours()) + ":" + zweistellig(jetzt.getMinutes());
 function teamLabel(s){
   var t = TEAMS[s.ht];
   if(!t) return s.h;
-  return t.label.replace(/\s*\(.*\)\s*$/, "").replace(/\s*–\s*Pokal$/, "");
+  return t.label.replace(/\s*\(.*\)\s*$/, "").replace(/\s*–\s*(WBV-Jugendp|Kreisjugendp|P)okal$/, "");
 }
 var extra = {};
 (D ? D.spiele : []).forEach(function(s){

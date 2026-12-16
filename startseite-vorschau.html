@@ -1018,7 +1018,7 @@ function alterLang(li){
 function ligaLabel(li){
   if(!li) return "";
   var mKL = /^KL(\d+)$/.exec(li.ebene);
-  var stufe = mKL ? mKL[1] + ". Kreisliga" : li.ebene === "PK" ? (li.jugend ? "Jugendpokal" : "WBV Pokal") : li.ebene_lang;
+  var stufe = mKL ? mKL[1] + ". Kreisliga" : li.ebene === "PK" ? (li.jugend ? "WBV-Jugendpokal" : "WBV Pokal") : li.ebene_lang;
   var alt = alterLang(li);
   return alt ? stufe + " " + alt : stufe;
 }

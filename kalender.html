@@ -915,7 +915,7 @@ function alterLang(li){
 function ligaLabel(li){
   var mKL = /^KL(\d+)$/.exec(li.ebene);            // 1./2. Kreisliga: Nummer behalten
   var stufe = mKL ? mKL[1] + ". Kreisliga"
-            : li.ebene === "PK" ? (li.jugend ? "Jugendpokal" : "WBV Pokal")
+            : li.ebene === "PK" ? (li.jugend ? "WBV-Jugendpokal" : "WBV Pokal")
             : li.ebene_lang;
   var alt = alterLang(li);
   return alt ? stufe + " " + alt : stufe;
@@ -1838,7 +1838,7 @@ function legendeBauen(){
   var da = {};
   D.spiele.forEach(function(s){ var li = D.ligen[s.lk]; if(li) da[(li.ebene||"").replace(/[0-9]/g,"")] = 1; });
   l.appendChild(mk("span","leg-titel leg-trenner","Kürzel = Spielebene"));
-  [["RL","Regionalliga"],["OL","Oberliga"],["LL","Landesliga"],["BL","Bezirksliga"],["LEI","Leistungsliga (Koop)"],["KL","Kreisliga"],["PK","Pokal"]]
+  [["RL","Regionalliga"],["OL","Oberliga"],["LL","Landesliga"],["BL","Bezirksliga"],["LEI","Leistungsliga (Koop)"],["KL","Kreisliga"],["KP","Kreisjugendpokal"],["PK","Pokal"]]
     .forEach(function(e){
       if(!da[e[0]]) return;
       var p = mk("span","paar"); p.appendChild(mk("b","leg-kz",e[0])); p.appendChild(mk("span",null,e[1])); l.appendChild(p);

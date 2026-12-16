@@ -287,7 +287,7 @@ function farbe(lk){ var l=D.ligen[lk]; return l?(FARBEN[farbGruppe(l.alter)]||"v
 function alterLang(li){ if(li.alter==="?")return""; var m=/^U(\d+)/.exec(li.alter);
   if(!m)return li.alter; return "U"+m[1]+(li.geschlecht?" "+li.geschlecht:""); }
 function ligaLabel(li){ var mKL=/^KL(\d+)$/.exec(li.ebene);
-  var stufe=mKL?mKL[1]+". Kreisliga":li.ebene==="PK"?(li.jugend?"Jugendpokal":"WBV Pokal"):li.ebene_lang;
+  var stufe=mKL?mKL[1]+". Kreisliga":li.ebene==="PK"?(li.jugend?"WBV-Jugendpokal":"WBV Pokal"):li.ebene_lang;
   var alt=alterLang(li); return alt?stufe+" "+alt:stufe; }
 function ligaChip(li){ var mKL=/^KL(\d+)$/.exec(li.ebene);
   var kurz=mKL?"KL"+mKL[1]:(li.ebene||"").replace(/[0-9]/g,""); var alt=li.alter==="?"?"":li.alter;
