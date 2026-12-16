@@ -217,6 +217,10 @@ a{color:var(--accent-ink);text-decoration:none;font-weight:700}
   border-top:1px solid var(--line);padding-top:9px;font-variant-numeric:tabular-nums}
 .team-card .tc-tab .k{color:var(--muted)}
 .team-card .tc-tab b{color:var(--ink);font-weight:800}
+.team-card .tc-tab.zeilen{display:block}
+.team-card .tc-tab.zeilen div{display:flex;flex-wrap:wrap;gap:4px 9px;font-size:12.5px;letter-spacing:-.01em}
+.team-card .tc-tab.zeilen div+div{margin-top:6px}
+.team-card .tc-tab.zeilen span{white-space:nowrap}
 .team-card .tc-tab.leer{color:var(--muted);font-style:italic}
 .tc-platz{margin-left:auto;font-family:var(--f-eng);font-weight:800;font-size:14px;
   color:var(--pk,var(--ink-2));font-variant-numeric:tabular-nums}
@@ -866,10 +870,14 @@ function teamsBauen(verein){
         // Eigene Bilanz der Mannschaft. Die volle Tabelle gibt es erst im Detail
         // (Klick auf die Karte) -- hier steht nur, wie DIESE Mannschaft dasteht.
         var b=teamBilanz(t);
-        tab.innerHTML='<span><b>'+b.sp+'</b><span class="k"> Spiele</span></span>'+
-          '<span><span class="k">Bilanz </span><b>'+b.s+'</b>–<b>'+b.n+'</b></span>'+
-          '<span><b>'+b.p+'</b><span class="k"> Pkt</span></span>'+
-          '<span><span class="k">Körbe </span>'+b.k+':'+b.gk+'</span>';
+        // Zwei feste Zeilen (Hendrik 16.12.2026). Platz erst ab dem ersten Spiel --
+        // vorher sortiert der Verband nur alphabetisch.
+        tab.className="tc-tab zeilen";
+        tab.innerHTML='<div><span><span class="k">Spiele: </span><b>'+b.sp+'</b></span>'+
+          '<span><span class="k">Bilanz: </span><b>'+b.s+' S–'+b.n+' N</b></span>'+
+          '<span><span class="k">Punkte: </span><b>'+b.p+'</b></span></div>'+
+          '<div><span><span class="k">Tabellenplatz: </span><b>'+(b.r&&b.sp>0?b.r:"–")+'</b></span>'+
+          '<span><span class="k">Körbe: </span><b>'+b.k+':'+b.gk+'</b></span></div>';
       }
       card.appendChild(tab);
       grid.appendChild(card);
@@ -992,7 +1000,7 @@ function teamSpiele(t){
 // noch keine Tabelle veroeffentlicht hat).
 function teamBilanz(t){
   var tz = t._inf ? tabellenzeile(SA, t._inf.lnr, t._inf.roh) : null;
-  if(tz){ var r=tz.row; return {sp:r.sp, s:r.s, n:r.n, p:r.p, k:r.k, gk:r.gk}; }
+  if(tz){ var r=tz.row; return {sp:r.sp, s:r.s, n:r.n, p:r.p, k:r.k, gk:r.gk, r:r.r}; }
   var sp=0,s=0,n=0,k=0,gk=0;
   teamSpiele(t).forEach(function(g){
     if(!g.e) return;
