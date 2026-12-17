@@ -365,8 +365,11 @@ button.tag:focus-visible{border-radius:999px}
 .cover svg.muster{position:absolute;inset:0;width:100%;height:100%}
 .gross .cover{flex:1;min-height:280px;background:var(--stage);color:var(--on-stage)}
 .klein .cover{height:92px}
+.klein .cover-quer{height:128px}   /* eigenes Querformat-Bild (news-grafik/vorschau), Hendrik 17.12.2026 */
+@media (max-width:640px){ .klein .cover-quer{height:auto;aspect-ratio:1200/585} }
 .cover-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 /* Plakate/Logos ganz zeigen statt beschneiden (News-Uebernahme 27.09.) */
+.cover-quer img{object-position:50% 50%}
 .cover-plakat{background:var(--stage)}
 .cover-plakat img{object-fit:contain;object-position:50% 50%}
 /* Grosse Karte (Hendrik 10.10.): Plakat ganz statt unten abgeschnitten ("Jetzt anmelden" fehlte); die Flaeche
@@ -808,12 +811,12 @@ button.tag:focus-visible{border-radius:999px}
         <div class="news-text">
           <div class="news-meta"><span class="tag tag-akzent">Pokal</span><time datetime="2026-12-17">17.12.2026</time></div>
           <h3>1. Runde im DoBasket Cup der Senioren ausgelost</h3>
-          <p>Alle Paarungen der Damen und Herren im Überblick. Gespielt wird ab dem 4. Januar.</p>
+          <p>Alle Paarungen der Damen und Herren im Überblick. Gespielt wird ab dem 4.&nbsp;Januar.</p>
           <span class="weiter">Weiterlesen <svg><use href="#i-pfeil"/></svg></span>
         </div>
       </a>
       <a class="karte klein" href="news-stadtmeisterschaft-schulen.html" data-reveal style="--i:1">
-        <div class="cover cover-bild cover-plakat"><img src="img/news/stadtmeisterschaft-schulen-2026-hallen.jpg" alt="Plakat: Stadtmeisterschaft der Schulen 2026/27, U15 und U17, Spieltage 3., 4., 9. und 11. November" loading="lazy" width="1080" height="1350"></div>
+        <div class="cover cover-bild cover-quer"><img src="img/news/stadtmeisterschaft-schulen-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585" style="object-position:50% 4%"></div>
         <div class="news-text">
           <div class="news-meta"><span class="tag">Schulsport</span><time datetime="2026-10-11">11.10.2026</time></div>
           <h3>Stadtmeisterschaft der Schulen: 18 Teams spielen im November</h3>
@@ -821,15 +824,15 @@ button.tag:focus-visible{border-radius:999px}
         </div>
       </a>
       <a class="karte klein" href="news-3x3-basketballnacht.html" data-reveal style="--i:2">
-        <div class="cover cover-bild cover-plakat"><img src="img/news/3x3-basketballnacht-2026.jpg" alt="Plakat der 3. 3x3-Basketballnacht: Basketballkorb im Flutlicht, 2. Oktober 2026, 19 Uhr, Phoenix-Gymnasium" loading="lazy" width="984" height="1350"></div>
+        <div class="cover cover-bild cover-quer"><img src="img/news/3x3-basketballnacht-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585" style="object-position:50% 0"></div>
         <div class="news-text">
           <div class="news-meta"><span class="tag">Jugend</span><time datetime="2026-09-24">24.09.2026</time></div>
-          <h3>3. 3x3-Basketballnacht am 2. Oktober in Hörde</h3>
+          <h3>3. 3x3-Basketballnacht am 2.&nbsp;Oktober in Hörde</h3>
           <span class="weiter">Weiterlesen <svg><use href="#i-pfeil"/></svg></span>
         </div>
       </a>
       <a class="karte klein" href="news-nrw-3x3-tour-am-27-6-2026-in-dortmund.html" data-reveal style="--i:3">
-        <div class="cover cover-bild cover-plakat"><img src="img/news/nrw-3x3-tour-am-27-6-2026-in-dortmund.jpg" alt="Plakat der NRW 3x3 Tour 2026, 20.06. bis 11.07." loading="lazy" width="389" height="620"></div>
+        <div class="cover cover-bild cover-quer"><img src="img/news/nrw-3x3-tour-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585"></div>
         <div class="news-text">
           <div class="news-meta"><span class="tag">3x3</span><time datetime="2026-06-23">23.06.2026</time></div>
           <h3>NRW 3x3 Tour am 27.6.2026 in Dortmund – Helfer gesucht</h3>

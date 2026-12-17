@@ -279,8 +279,11 @@ h1,h2,h3,p{margin:0}
 .cover svg.muster{position:absolute;inset:0;width:100%;height:100%}
 .gross .cover{flex:1;min-height:280px;background:var(--stage);color:var(--on-stage)}
 .klein .cover{height:92px}
+.klein .cover-quer{height:128px}   /* eigenes Querformat-Bild (news-grafik/vorschau), Hendrik 17.12.2026 */
+@media (max-width:640px){ .klein .cover-quer{height:auto;aspect-ratio:1200/585} }
 .cover-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 /* Plakate/Logos ganz zeigen statt beschneiden (News-Uebernahme 27.09.) */
+.cover-quer img{object-position:50% 50%}
 .cover-plakat{background:var(--stage)}
 .cover-plakat img{object-fit:contain;object-position:50% 50%}
 /* Grosse Karte (Hendrik 10.10.): Plakat ganz statt unten abgeschnitten ("Jetzt anmelden" fehlte); die Flaeche
@@ -320,6 +323,7 @@ h1,h2,h3,p{margin:0}
 .na-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
 .na-karte .cover{height:180px}
 .na-karte .cover-bild:not(.cover-plakat) img{object-position:50% 35%}
+.na-karte .cover-bild.cover-quer img{object-position:50% 50%}
 @media (max-width:860px){ .na-muster{display:none} }
 .na-karte .news-text{flex:1}
 .na-werkzeug{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
@@ -334,7 +338,7 @@ h1,h2,h3,p{margin:0}
 .na-jahr h2{display:inline-flex;align-items:center;gap:12px;font:700 22px/1 var(--f-eng);color:var(--ink)}
 .na-jahr h2::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--accent)}
 .na-uebersicht{padding:clamp(24px,4vw,48px) 0 0}
-@media (max-width:640px){ .na-karte .cover{height:150px} .na-chip{flex:1 1 auto;justify-content:center} }
+@media (max-width:640px){ .na-karte .cover{height:150px} .na-karte .cover-quer{height:auto;aspect-ratio:1200/585} .na-chip{flex:1 1 auto;justify-content:center} }
 
 /* Nach-oben-Knopf (Hendrik 29.09.): erscheint nach ~1,5 Bildschirmhoehen; ausgeblendet auch nicht per Tab erreichbar */
 .nach-oben{position:fixed;right:var(--rand);bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));z-index:45;display:grid;place-items:center;width:52px;height:52px;border-radius:999px;color:var(--on-accent);box-shadow:var(--schatten-hoch);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .2s,transform .25s var(--ease),visibility 0s .25s,background .15s}
@@ -449,7 +453,7 @@ h1,h2,h3,p{margin:0}
   <div class="sx-inhalt">
     <div class="na-mehr-kopf" data-reveal><h2 class="h2">Weitere News<span class="punkt">.</span></h2>
       <a class="link" href="news">Alle News <svg aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
-    <div class="na-raster" data-reveal><a class="karte na-karte" href="news-dobasket-cup-2027-runde-1" data-kat="Pokal" data-spot><div class="cover cover-bild cover-plakat"><img src="img/news/dobasket-cup-2027-runde-1.jpg" alt="Grafik: DoBasket Cup, Senioren, Auslosung 1. Runde mit allen Paarungen der Damen und Herren" loading="lazy" width="1080" height="1350"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Pokal</span><time datetime="2026-12-17">17.12.2026</time></div><h3>1. Runde im DoBasket Cup der Senioren ausgelost</h3><p>Alle Paarungen der Damen und Herren im Überblick. Gespielt wird ab dem 4. Januar.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a><a class="karte na-karte" href="news-stadtmeisterschaft-schulen" data-kat="Schulsport" data-spot><div class="cover cover-bild cover-plakat"><img src="img/news/stadtmeisterschaft-schulen-2026-hallen.jpg" alt="Plakat: Stadtmeisterschaft der Schulen 2026/27, U15 und U17, Spieltage 3., 4., 9. und 11. November" loading="lazy" width="1080" height="1350"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Schulsport</span><time datetime="2026-10-11">11.10.2026</time></div><h3>Stadtmeisterschaft der Schulen: 18 Teams spielen im November</h3><p>Vom 3. bis 11. November spielen Dortmunds Schulen ihre Basketball-Stadtmeister der U15 und U17 aus – in Renninghausen, an der Kreuzstraße und in Hörde.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a><a class="karte na-karte" href="news-3x3-basketballnacht" data-kat="Jugend" data-spot><div class="cover cover-bild cover-plakat"><img src="img/news/3x3-basketballnacht-2026.jpg" alt="Plakat der 3. 3x3-Basketballnacht: Basketballkorb im Flutlicht, 2. Oktober 2026, 19 Uhr, Phoenix-Gymnasium" loading="lazy" width="984" height="1350"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Jugend</span><time datetime="2026-09-24">24.09.2026</time></div><h3>3. 3x3-Basketballnacht am 2. Oktober in Hörde</h3><p>Der TVE Barop lädt gemeinsam mit AWO und Sportjugend Dortmund zum Streetball-Abend ins Phoenix-Gymnasium – für die Jahrgänge 2008 bis 2015, Anmeldung kostenlos bis 30. September.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a></div>
+    <div class="na-raster" data-reveal><a class="karte na-karte" href="news-dobasket-cup-2027-runde-1" data-kat="Pokal" data-spot><div class="cover cover-bild cover-quer"><img src="img/news/dobasket-cup-2027-runde-1-quer.jpg" alt="" loading="lazy" width="1200" height="585"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Pokal</span><time datetime="2026-12-17">17.12.2026</time></div><h3>1. Runde im DoBasket Cup der Senioren ausgelost</h3><p>Alle Paarungen der Damen und Herren im Überblick. Gespielt wird ab dem 4. Januar.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a><a class="karte na-karte" href="news-stadtmeisterschaft-schulen" data-kat="Schulsport" data-spot><div class="cover cover-bild cover-quer"><img src="img/news/stadtmeisterschaft-schulen-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Schulsport</span><time datetime="2026-10-11">11.10.2026</time></div><h3>Stadtmeisterschaft der Schulen: 18 Teams spielen im November</h3><p>Vom 3. bis 11. November spielen Dortmunds Schulen ihre Basketball-Stadtmeister der U15 und U17 aus – in Renninghausen, an der Kreuzstraße und in Hörde.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a><a class="karte na-karte" href="news-3x3-basketballnacht" data-kat="Jugend" data-spot><div class="cover cover-bild cover-quer"><img src="img/news/3x3-basketballnacht-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Jugend</span><time datetime="2026-09-24">24.09.2026</time></div><h3>3. 3x3-Basketballnacht am 2. Oktober in Hörde</h3><p>Der TVE Barop lädt gemeinsam mit AWO und Sportjugend Dortmund zum Streetball-Abend ins Phoenix-Gymnasium – für die Jahrgänge 2008 bis 2015, Anmeldung kostenlos bis 30. September.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a></div>
   </div>
 </section>
 </main>
