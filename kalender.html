@@ -1838,7 +1838,7 @@ function legendeBauen(){
   var da = {};
   D.spiele.forEach(function(s){ var li = D.ligen[s.lk]; if(li) da[(li.ebene||"").replace(/[0-9]/g,"")] = 1; });
   l.appendChild(mk("span","leg-titel leg-trenner","Kürzel = Spielebene"));
-  [["RL","Regionalliga"],["OL","Oberliga"],["LL","Landesliga"],["BL","Bezirksliga"],["LEI","Leistungsliga (Koop)"],["KL","Kreisliga"],["KP","Kreisjugendpokal"],["PK","Pokal"]]
+  [["RL","Regionalliga"],["OL","Oberliga"],["LL","Landesliga"],["BL","Bezirksliga"],["LEI","Leistungsliga (Koop)"],["KL","Kreisliga"],["DC","DoBasket Cup"],["PK","Pokal"]]
     .forEach(function(e){
       if(!da[e[0]]) return;
       var p = mk("span","paar"); p.appendChild(mk("b","leg-kz",e[0])); p.appendChild(mk("span",null,e[1])); l.appendChild(p);
