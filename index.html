@@ -367,8 +367,11 @@ button.tag:focus-visible{border-radius:999px}
 .cover svg.muster{position:absolute;inset:0;width:100%;height:100%}
 .gross .cover{flex:1;min-height:280px;background:var(--stage);color:var(--on-stage)}
 .klein .cover{height:92px}
+.klein .cover-quer{height:128px}   /* eigenes Querformat-Bild (news-grafik/vorschau), Hendrik 17.12.2026 */
+@media (max-width:640px){ .klein .cover-quer{height:auto;aspect-ratio:1200/585} }
 .cover-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 /* Plakate/Logos ganz zeigen statt beschneiden (News-Uebernahme 27.09.) */
+.cover-quer img{object-position:50% 50%}
 .cover-plakat{background:var(--stage)}
 .cover-plakat img{object-fit:contain;object-position:50% 50%}
 /* Grosse Karte (Hendrik 10.10.): Plakat ganz statt unten abgeschnitten ("Jetzt anmelden" fehlte); die Flaeche
@@ -683,7 +686,7 @@ button.tag:focus-visible{border-radius:999px}
         </div>
       </div>
       <a href="schiedsrichter" class="unterseite">Schiedsrichter</a>
-      <a href="#news" data-news-neu="2026-10-11">News</a>
+      <a href="#news" data-news-neu="2026-12-17">News</a>
       <a href="#vorstand">Vorstand</a>
       <a href="#dokumente">Dokumente</a>
       <a href="kontakt" class="unterseite">Kontakt</a>
@@ -702,7 +705,7 @@ button.tag:focus-visible{border-radius:999px}
   <a href="kalender">Kalender</a>
   <a href="vereine">Vereine</a>
   <a href="schiedsrichter">Schiedsrichter</a>
-  <a href="#news" data-news-neu="2026-10-11">News</a>
+  <a href="#news" data-news-neu="2026-12-17">News</a>
   <a href="#vorstand">Vorstand</a>
   <a href="#dokumente">Dokumente</a>
   <a href="kontakt">Kontakt</a>
@@ -719,7 +722,7 @@ button.tag:focus-visible{border-radius:999px}
   <div class="inhalt hero-raster">
     <div class="hero-text">
       <!-- AKTUELL: von baue_v2.py aus news.json gefuellt (neueste Meldung) -->
-      <div class="aktuell-liste einblenden" style="--d:.05s" hidden><a class="aktuell" href="news-stadtmeisterschaft-schulen" data-datum="2026-10-11" hidden><span class="aktuell-marke">Neu</span><span class="aktuell-titel">Stadtmeisterschaft der Schulen: 18 Teams spielen im November</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></a><a class="aktuell" href="news-3x3-basketballnacht" data-datum="2026-09-24" hidden><span class="aktuell-marke">Neu</span><span class="aktuell-titel">3. 3x3-Basketballnacht am 2. Oktober in Hörde</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></a><a class="aktuell" href="news-nrw-3x3-tour-am-27-6-2026-in-dortmund" data-datum="2026-06-23" hidden><span class="aktuell-marke">Neu</span><span class="aktuell-titel">NRW 3x3 Tour am 27.6.2026 in Dortmund – Helfer gesucht</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
+      <div class="aktuell-liste einblenden" style="--d:.05s" hidden><a class="aktuell" href="news-dobasket-cup-2027-runde-1" data-datum="2026-12-17" hidden><span class="aktuell-marke">Neu</span><span class="aktuell-titel">1. Runde im DoBasket Cup der Senioren ausgelost</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></a><a class="aktuell" href="news-stadtmeisterschaft-schulen" data-datum="2026-10-11" hidden><span class="aktuell-marke">Neu</span><span class="aktuell-titel">Stadtmeisterschaft der Schulen: 18 Teams spielen im November</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></a><a class="aktuell" href="news-3x3-basketballnacht" data-datum="2026-09-24" hidden><span class="aktuell-marke">Neu</span><span class="aktuell-titel">3. 3x3-Basketballnacht am 2. Oktober in Hörde</span><svg aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
       <script>(function(l){var z=0;[].forEach.call(l.children,function(a,i){var t=(Date.now()-new Date(a.dataset.datum+"T00:00:00"))/864e5;if(t>=-1&&t<=(i?7:30)){a.hidden=false;z++;if(t>14)a.firstChild.textContent="Aktuell";}});if(z)l.hidden=false;})(document.currentScript.previousElementSibling);</script>
       <!-- /AKTUELL -->
       <span class="eyebrow einblenden" style="--d:.1s"><span>Basketballkreis Dortmund · Saison <span data-saison>2026/27</span></span></span>
@@ -805,40 +808,39 @@ button.tag:focus-visible{border-radius:999px}
     </div>
 
     <div class="bento">
-      <a class="karte gross" href="news-stadtmeisterschaft-schulen" data-reveal style="--i:0">
+      <a class="karte gross" href="news-dobasket-cup-2027-runde-1" data-reveal style="--i:0">
         <div class="cover cover-bild cover-plakat">
-          <img class="cover-bg" src="img/news/stadtmeisterschaft-schulen-2026-hallen.jpg" alt="" aria-hidden="true" loading="lazy">
-          <img src="img/news/stadtmeisterschaft-schulen-2026-hallen.jpg" alt="Plakat: Basketball fliegt auf den Korb – Stadtmeisterschaft der Schulen 2026/27, U15 und U17, Spieltage 3., 4., 9. und 11. November" loading="lazy" width="1080" height="1350">
+          <img class="cover-bg" src="img/news/dobasket-cup-2027-runde-1.jpg" alt="" aria-hidden="true" loading="lazy">
+          <img src="img/news/dobasket-cup-2027-runde-1.jpg" alt="Grafik: DoBasket Cup, Senioren, Auslosung 1. Runde mit allen Paarungen der Damen und Herren" loading="lazy" width="1080" height="1350">
         </div>
         <div class="news-text">
-          <div class="news-meta"><span class="tag tag-akzent">Schulsport</span><time datetime="2026-10-11">11.10.2026</time></div>
-          <h3>Stadtmeisterschaft der Schulen: 18 Teams spielen im November</h3>
-          <p>Vom 3. bis 11. November spielen Dortmunds Schulen ihre Basketball-Stadtmeister der U15 und U17 aus – in Renninghausen, an der Kreuzstraße und in Hörde.</p>
+          <div class="news-meta"><span class="tag tag-akzent">Pokal</span><time datetime="2026-12-17">17.12.2026</time></div>
+          <h3>1. Runde im DoBasket Cup der Senioren ausgelost</h3>
+          <p>Alle Paarungen der Damen und Herren im Überblick. Gespielt wird ab dem 4.&nbsp;Januar.</p>
           <span class="weiter">Weiterlesen <svg><use href="#i-pfeil"/></svg></span>
         </div>
       </a>
-      <a class="karte klein" href="news-3x3-basketballnacht" data-reveal style="--i:1">
-        <div class="cover cover-bild cover-plakat"><img src="img/news/3x3-basketballnacht-2026.jpg" alt="Plakat der 3. 3x3-Basketballnacht: Basketballkorb im Flutlicht, 2. Oktober 2026, 19 Uhr, Phoenix-Gymnasium" loading="lazy" width="984" height="1350"></div>
+      <a class="karte klein" href="news-stadtmeisterschaft-schulen" data-reveal style="--i:1">
+        <div class="cover cover-bild cover-quer"><img src="img/news/stadtmeisterschaft-schulen-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585" style="object-position:50% 4%"></div>
+        <div class="news-text">
+          <div class="news-meta"><span class="tag">Schulsport</span><time datetime="2026-10-11">11.10.2026</time></div>
+          <h3>Stadtmeisterschaft der Schulen: 18 Teams spielen im November</h3>
+          <span class="weiter">Weiterlesen <svg><use href="#i-pfeil"/></svg></span>
+        </div>
+      </a>
+      <a class="karte klein" href="news-3x3-basketballnacht" data-reveal style="--i:2">
+        <div class="cover cover-bild cover-quer"><img src="img/news/3x3-basketballnacht-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585" style="object-position:50% 0"></div>
         <div class="news-text">
           <div class="news-meta"><span class="tag">Jugend</span><time datetime="2026-09-24">24.09.2026</time></div>
-          <h3>3. 3x3-Basketballnacht am 2. Oktober in Hörde</h3>
+          <h3>3. 3x3-Basketballnacht am 2.&nbsp;Oktober in Hörde</h3>
           <span class="weiter">Weiterlesen <svg><use href="#i-pfeil"/></svg></span>
         </div>
       </a>
-      <a class="karte klein" href="news-nrw-3x3-tour-am-27-6-2026-in-dortmund" data-reveal style="--i:2">
-        <div class="cover cover-bild cover-plakat"><img src="img/news/nrw-3x3-tour-am-27-6-2026-in-dortmund.jpg" alt="Plakat der NRW 3x3 Tour 2026, 20.06. bis 11.07." loading="lazy" width="389" height="620"></div>
+      <a class="karte klein" href="news-nrw-3x3-tour-am-27-6-2026-in-dortmund" data-reveal style="--i:3">
+        <div class="cover cover-bild cover-quer"><img src="img/news/nrw-3x3-tour-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585"></div>
         <div class="news-text">
           <div class="news-meta"><span class="tag">3x3</span><time datetime="2026-06-23">23.06.2026</time></div>
           <h3>NRW 3x3 Tour am 27.6.2026 in Dortmund – Helfer gesucht</h3>
-          <span class="weiter">Weiterlesen <svg><use href="#i-pfeil"/></svg></span>
-        </div>
-      </a>
-      <a class="karte klein" href="news-dobasket-feiert-sein-70-jubilaum" data-reveal style="--i:3">
-        <div class="cover"><svg class="muster" aria-hidden="true"><rect width="100%" height="100%" fill="url(#muster)"/></svg>
-          <div class="cover-glyphe"><svg><use href="#i-ball"/></svg></div></div>
-        <div class="news-text">
-          <div class="news-meta"><span class="tag">Kreis</span><time datetime="2026-02-04">04.02.2026</time></div>
-          <h3>DOBASKET feiert sein 70. Jubiläum</h3>
           <span class="weiter">Weiterlesen <svg><use href="#i-pfeil"/></svg></span>
         </div>
       </a>
@@ -955,7 +957,7 @@ button.tag:focus-visible{border-radius:999px}
         <a class="fuss-insta" href="https://www.instagram.com/dobasket/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg>@dobasket</a>
       </div>
       <div><h4>Spielbetrieb</h4><ul><li><a href="kalender">Spielkalender</a></li><li><a href="vereine">Vereine &amp; Teams</a></li><li><a href="hallen">Hallen</a></li><li><a href="#spieltag">Spieltag</a></li></ul></div>
-      <div><h4>Der Kreis</h4><ul><li><a href="#news" data-news-neu="2026-10-11">News</a></li><li><a href="schiedsrichter">Schiedsrichter</a></li><li><a href="#vorstand">Vorstand</a></li><li><a href="#rechtsausschuss">Rechtsausschuss</a></li><li><a href="#dokumente">Dokumente</a></li></ul></div>
+      <div><h4>Der Kreis</h4><ul><li><a href="#news" data-news-neu="2026-12-17">News</a></li><li><a href="schiedsrichter">Schiedsrichter</a></li><li><a href="#vorstand">Vorstand</a></li><li><a href="#rechtsausschuss">Rechtsausschuss</a></li><li><a href="#dokumente">Dokumente</a></li></ul></div>
       <div><h4>Rechtliches</h4><ul><li><a href="impressum">Impressum</a></li><li><a href="datenschutz">Datenschutz</a></li><li><a href="kontakt">Kontakt</a></li></ul></div>
     </div>
     <div class="fuss-unten">

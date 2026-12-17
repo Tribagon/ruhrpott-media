@@ -279,8 +279,11 @@ h1,h2,h3,p{margin:0}
 .cover svg.muster{position:absolute;inset:0;width:100%;height:100%}
 .gross .cover{flex:1;min-height:280px;background:var(--stage);color:var(--on-stage)}
 .klein .cover{height:92px}
+.klein .cover-quer{height:128px}   /* eigenes Querformat-Bild (news-grafik/vorschau), Hendrik 17.12.2026 */
+@media (max-width:640px){ .klein .cover-quer{height:auto;aspect-ratio:1200/585} }
 .cover-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 /* Plakate/Logos ganz zeigen statt beschneiden (News-Uebernahme 27.09.) */
+.cover-quer img{object-position:50% 50%}
 .cover-plakat{background:var(--stage)}
 .cover-plakat img{object-fit:contain;object-position:50% 50%}
 /* Grosse Karte (Hendrik 10.10.): Plakat ganz statt unten abgeschnitten ("Jetzt anmelden" fehlte); die Flaeche
@@ -306,7 +309,9 @@ h1,h2,h3,p{margin:0}
 
 /* =================== News: Uebersicht + Artikel (DESIGN.md) =================== */
 [hidden]{display:none!important}
-.na-titel{font-size:clamp(32px,5.4vw,72px);line-height:1.02;white-space:normal;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;max-width:20ch}
+.na-titel{font-size:clamp(32px,5.4vw,72px);line-height:1.02;white-space:normal;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;max-width:20ch}
+.na-lang{hyphens:auto;-webkit-hyphens:auto}
+.nw-lead{text-wrap:balance}
 .na-text a{color:var(--accent-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
 .na-text a:hover{color:var(--ink)}
 .na-muster{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--sunken);border:1px solid var(--line);color:var(--ink)}
@@ -318,6 +323,7 @@ h1,h2,h3,p{margin:0}
 .na-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
 .na-karte .cover{height:180px}
 .na-karte .cover-bild:not(.cover-plakat) img{object-position:50% 35%}
+.na-karte .cover-bild.cover-quer img{object-position:50% 50%}
 @media (max-width:860px){ .na-muster{display:none} }
 .na-karte .news-text{flex:1}
 .na-werkzeug{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
@@ -332,7 +338,7 @@ h1,h2,h3,p{margin:0}
 .na-jahr h2{display:inline-flex;align-items:center;gap:12px;font:700 22px/1 var(--f-eng);color:var(--ink)}
 .na-jahr h2::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--accent)}
 .na-uebersicht{padding:clamp(24px,4vw,48px) 0 0}
-@media (max-width:640px){ .na-karte .cover{height:150px} .na-chip{flex:1 1 auto;justify-content:center} }
+@media (max-width:640px){ .na-karte .cover{height:150px} .na-karte .cover-quer{height:auto;aspect-ratio:1200/585} .na-chip{flex:1 1 auto;justify-content:center} }
 
 /* =================== Artikel Schul-Stadtmeisterschaft =================== */
 .sm-tage{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
@@ -416,7 +422,7 @@ h1,h2,h3,p{margin:0}
           <div class="drop-liste" data-vereine-liste></div>
           <a class="drop-alle" href="vereine">Alle Vereine im Überblick <svg aria-hidden="true"><use href="#i-pfeil"/></svg></a>
         </div>
-      </div><a href="schiedsrichter">Schiedsrichter</a><a href="news" aria-current="page" data-news-neu="2026-10-11">News</a><a href="./#vorstand">Vorstand</a><a href="./#dokumente">Dokumente</a><a href="kontakt">Kontakt</a>
+      </div><a href="schiedsrichter">Schiedsrichter</a><a href="news" aria-current="page" data-news-neu="2026-12-17">News</a><a href="./#vorstand">Vorstand</a><a href="./#dokumente">Dokumente</a><a href="kontakt">Kontakt</a>
     </nav>
     <a class="rund-knopf insta" href="https://www.instagram.com/dobasket/" target="_blank" rel="noopener" aria-label="dobasket auf Instagram"><svg><use href="#i-insta"/></svg></a>
     <button class="rund-knopf thema" type="button" aria-label="Dunkles Design einschalten"><svg><use href="#i-mond"/></svg></button>
@@ -429,7 +435,7 @@ h1,h2,h3,p{margin:0}
     <span class="eyebrow"><span>Menü</span></span>
     <button class="rund-knopf" type="button" id="menue-zu" aria-label="Menü schließen"><svg><use href="#i-zu"/></svg></button>
   </div>
-  <a href="./">Startseite</a><a href="kalender">Kalender</a><a href="vereine">Vereine</a><a href="schiedsrichter">Schiedsrichter</a><a href="news" aria-current="page" data-news-neu="2026-10-11">News</a><a href="./#vorstand">Vorstand</a><a href="./#dokumente">Dokumente</a><a href="kontakt">Kontakt</a>
+  <a href="./">Startseite</a><a href="kalender">Kalender</a><a href="vereine">Vereine</a><a href="schiedsrichter">Schiedsrichter</a><a href="news" aria-current="page" data-news-neu="2026-12-17">News</a><a href="./#vorstand">Vorstand</a><a href="./#dokumente">Dokumente</a><a href="kontakt">Kontakt</a>
 </div>
 
 <main id="inhalt">
@@ -499,7 +505,7 @@ h1,h2,h3,p{margin:0}
   <div class="sx-inhalt">
     <div class="na-mehr-kopf" data-reveal><h2 class="h2">Weitere News<span class="punkt">.</span></h2>
       <a class="link" href="news">Alle News <svg aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
-    <div class="na-raster" data-reveal><a class="karte na-karte" href="news-3x3-basketballnacht" data-kat="Jugend" data-spot><div class="cover cover-bild cover-plakat"><img src="img/news/3x3-basketballnacht-2026.jpg" alt="Plakat der 3. 3x3-Basketballnacht: Basketballkorb im Flutlicht, 2. Oktober 2026, 19 Uhr, Phoenix-Gymnasium" loading="lazy" width="984" height="1350"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Jugend</span><time datetime="2026-09-24">24.09.2026</time></div><h3>3. 3x3-Basketballnacht am 2. Oktober in Hörde</h3><p>Der TVE Barop lädt gemeinsam mit AWO und Sportjugend Dortmund zum Streetball-Abend ins Phoenix-Gymnasium – für die Jahrgänge 2008 bis 2015, Anmeldung kostenlos bis 30. September.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a><a class="karte na-karte" href="news-nrw-3x3-tour-am-27-6-2026-in-dortmund" data-kat="3x3" data-spot><div class="cover cover-bild cover-plakat"><img src="img/news/nrw-3x3-tour-am-27-6-2026-in-dortmund.jpg" alt="Plakat der NRW 3x3 Tour 2026, 20.06. bis 11.07." loading="lazy" width="389" height="620"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">3x3</span><time datetime="2026-06-23">23.06.2026</time></div><h3>NRW 3x3 Tour am 27.6.2026 in Dortmund – Helfer gesucht</h3><p>Am 27. Juni macht die 32. NRW 3x3 Tour am Phoenix-See Station. Der TVE Barop organisiert das Turnier und sucht noch Helferinnen und Helfer.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a><a class="karte na-karte" href="news-dobasket-feiert-sein-70-jubilaum" data-kat="Kreis" data-spot><div class="cover"><svg class="muster" aria-hidden="true"><rect width="100%" height="100%" fill="url(#muster)"/></svg><div class="cover-glyphe"><svg aria-hidden="true"><use href="#i-ball"/></svg></div></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Kreis</span><time datetime="2026-02-04">04.02.2026</time></div><h3>DOBASKET feiert sein 70. Jubiläum</h3><p>Der Basketballkreis ist 70 geworden. Gefeiert wird am 16. Mai mit den Stadtmeisterschafts-Endspielen, Musik, Grill und Ehrungen in der Halle Gartenstadt II.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a></div>
+    <div class="na-raster" data-reveal><a class="karte na-karte" href="news-dobasket-cup-2027-runde-1" data-kat="Pokal" data-spot><div class="cover cover-bild cover-quer"><img src="img/news/dobasket-cup-2027-runde-1-quer.jpg" alt="" loading="lazy" width="1200" height="585"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Pokal</span><time datetime="2026-12-17">17.12.2026</time></div><h3>1. Runde im DoBasket Cup der Senioren ausgelost</h3><p>Alle Paarungen der Damen und Herren im Überblick. Gespielt wird ab dem 4. Januar.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a><a class="karte na-karte" href="news-3x3-basketballnacht" data-kat="Jugend" data-spot><div class="cover cover-bild cover-quer"><img src="img/news/3x3-basketballnacht-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">Jugend</span><time datetime="2026-09-24">24.09.2026</time></div><h3>3. 3x3-Basketballnacht am 2. Oktober in Hörde</h3><p>Der TVE Barop lädt gemeinsam mit AWO und Sportjugend Dortmund zum Streetball-Abend ins Phoenix-Gymnasium – für die Jahrgänge 2008 bis 2015, Anmeldung kostenlos bis 30. September.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a><a class="karte na-karte" href="news-nrw-3x3-tour-am-27-6-2026-in-dortmund" data-kat="3x3" data-spot><div class="cover cover-bild cover-quer"><img src="img/news/nrw-3x3-tour-2026-quer.jpg" alt="" loading="lazy" width="1200" height="585"></div><div class="news-text"><div class="news-meta"><span class="tag tag-akzent">3x3</span><time datetime="2026-06-23">23.06.2026</time></div><h3>NRW 3x3 Tour am 27.6.2026 in Dortmund – Helfer gesucht</h3><p>Am 27. Juni macht die 32. NRW 3x3 Tour am Phoenix-See Station. Der TVE Barop organisiert das Turnier und sucht noch Helferinnen und Helfer.</p><span class="weiter">Weiterlesen <svg aria-hidden="true"><use href="#i-pfeil"/></svg></span></div></a></div>
   </div>
 </section>
 </main>
@@ -513,7 +519,7 @@ h1,h2,h3,p{margin:0}
         <a class="sx-fuss-insta" href="https://www.instagram.com/dobasket/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg>@dobasket</a>
       </div>
       <div><h4>Spielbetrieb</h4><ul><li><a href="kalender">Spielkalender</a></li><li><a href="vereine">Vereine &amp; Teams</a></li><li><a href="hallen">Hallen</a></li><li><a href="./#spieltag">Spieltag</a></li></ul></div>
-      <div><h4>Der Kreis</h4><ul><li><a href="news" data-news-neu="2026-10-11">News</a></li><li><a href="schiedsrichter">Schiedsrichter</a></li><li><a href="./#vorstand">Vorstand</a></li><li><a href="./#rechtsausschuss">Rechtsausschuss</a></li><li><a href="./#dokumente">Dokumente</a></li></ul></div>
+      <div><h4>Der Kreis</h4><ul><li><a href="news" data-news-neu="2026-12-17">News</a></li><li><a href="schiedsrichter">Schiedsrichter</a></li><li><a href="./#vorstand">Vorstand</a></li><li><a href="./#rechtsausschuss">Rechtsausschuss</a></li><li><a href="./#dokumente">Dokumente</a></li></ul></div>
       <div><h4>Rechtliches</h4><ul><li><a href="impressum">Impressum</a></li><li><a href="datenschutz">Datenschutz</a></li><li><a href="kontakt">Kontakt</a></li></ul></div>
     </div>
     <div class="sx-fuss-unten"><span>Basketballkreis Dortmund · News</span><a href="news" style="color:var(--accent);font-weight:700;text-decoration:none">Alle News →</a></div>
@@ -706,6 +712,6 @@ if(!ruhig && matchMedia("(hover: hover) and (pointer: fine)").matches){
 /* /NACHOBEN */
 </script>
 <style>.news-neu{position:relative}.nav-links a.news-neu::after,.sx-links a.news-neu::after,.burger.news-neu::after{content:"";position:absolute;top:7px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--ground)}.menue a.news-neu::after{content:"";display:inline-block;width:10px;height:10px;margin-left:10px;vertical-align:.45em;border-radius:50%;background:var(--accent)}</style>
-<script>(function(){var d=document.querySelector("[data-news-neu]");if(!d)return;var D=d.getAttribute("data-news-neu");try{localStorage.setItem("dobasket-news-gelesen",D);if((localStorage.getItem("dobasket-news-gelesen")||"")>=D)return;}catch(e){}var t=(Date.now()-new Date(D+"T00:00:00"))/864e5;if(t<-1||t>14)return;document.querySelectorAll(".nav-links [data-news-neu],.sx-links [data-news-neu],.menue [data-news-neu],.burger").forEach(function(e){e.classList.add("news-neu")})})();</script>
+<script>(function(){var d=document.querySelector("[data-news-neu]");if(!d)return;var D=d.getAttribute("data-news-neu");try{if((localStorage.getItem("dobasket-news-gelesen")||"")>=D)return;}catch(e){}var t=(Date.now()-new Date(D+"T00:00:00"))/864e5;if(t<-1||t>14)return;document.querySelectorAll(".nav-links [data-news-neu],.sx-links [data-news-neu],.menue [data-news-neu],.burger").forEach(function(e){e.classList.add("news-neu")})})();</script>
 </body>
 </html>
